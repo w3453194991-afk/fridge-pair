@@ -78,8 +78,12 @@
       <text class="lab">清除本地缓存</text>
       <text class="val">保留云端<text class="go">›</text></text>
     </view>
+    <view class="row between line" bindtap="onTerms">
+      <text class="lab">用户协议</text>
+      <text class="go">›</text>
+    </view>
     <view class="row between line" bindtap="onPrivacy">
-      <text class="lab">隐私说明</text>
+      <text class="lab">隐私政策</text>
       <text class="go">›</text>
     </view>
     <view class="row between line" bindtap="onAbout">

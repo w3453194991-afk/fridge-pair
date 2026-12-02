@@ -1,0 +1,20 @@
+<view class="wrap">
+
+  <view class="tabs">
+    <view class="tab {{isTerms ? 'on' : ''}}" data-t="terms" bindtap="onTab">用户协议</view>
+    <view class="tab {{isPrivacy ? 'on' : ''}}" data-t="privacy" bindtap="onTab">隐私政策</view>
+  </view>
+
+  <view class="card">
+    <view class="hd">{{title}}</view>
+    <view class="upd">更新日期：{{updated}}</view>
+
+    <view wx:for="{{sections}}" wx:key="h" class="sec">
+      <view class="sh">{{item.h}}</view>
+      <text class="sp">{{item.p}}</text>
+    </view>
+  </view>
+
+  <view class="btn ghost" bindtap="onBack">返回</view>
+
+</view>

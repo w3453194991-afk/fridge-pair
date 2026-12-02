@@ -55,11 +55,12 @@ App({
       }
 
       // 云开发（可选）：配了环境 ID 才初始化
+      // 说明：启动时不调用任何云函数、不上报任何数据；
+      //      菜价等云端数据在用户同意协议并登录后再拉取。
       if (CFG && CFG.CLOUD_ENV && wx.cloud) {
         try {
           wx.cloud.init({ env: CFG.CLOUD_ENV, traceUser: true });
           console.log('[cloud] 已初始化环境', CFG.CLOUD_ENV);
-          this.loadPrices();
         } catch (e) {
           console.warn('[cloud] 初始化失败', e && e.message);
         }

@@ -207,12 +207,12 @@ Page({
     });
   },
 
+  onTerms() {
+    wx.navigateTo({ url: '/pages/legal/index?type=terms' });
+  },
+
   onPrivacy() {
-    wx.showModal({
-      title: '隐私说明',
-      content: '· 我们仅使用微信身份标识（openid）区分账号\n· 相机/相册：仅用于拍摄食材做识别\n· 位置：仅在你点击「附近超市」时使用\n· 数据保存在你的账号下，不会分享给第三方',
-      showCancel: false
-    });
+    wx.navigateTo({ url: '/pages/legal/index?type=privacy' });
   },
 
   /* 退出 */

@@ -10,18 +10,25 @@
     <view wx:if="{{cloudReady}}" class="cloudok">✓ 已连接云端，登录即可使用</view>
     <view wx:else class="cloudwarn">⚠ 未配置云开发环境（config.js 的 CLOUD_ENV）</view>
 
-    <view class="agree" bindtap="onAgree">
-      <view class="box {{agreed ? 'on' : ''}}">{{agreed ? '✓' : ''}}</view>
-      <text class="atxt">我已阅读并同意《用户协议》和《隐私政策》</text>
+    <view class="agree">
+      <view class="box {{agreed ? 'on' : ''}}" bindtap="onAgree">{{agreed ? '✓' : ''}}</view>
+      <view class="atxt">
+        我已阅读并同意
+        <text class="link" catchtap="onOpenTerms">《用户协议》</text>
+        <text>和</text>
+        <text class="link" catchtap="onOpenPrivacy">《隐私政策》</text>
+      </view>
     </view>
 
     <view wx:if="{{tip}}" class="tip">{{tip}}</view>
 
-    <view class="btn primary login-btn {{loading ? 'loading' : ''}}" bindtap="onWechatLogin">
+    <view class="btn primary login-btn {{!agreed ? 'disabled' : ''}} {{loading ? 'loading' : ''}}" bindtap="onWechatLogin">
       {{loading ? '登录中…' : '微信一键登录'}}
     </view>
 
-    <view wx:if="{{isDemo}}" class="btn ghost mt" bindtap="onDemo">一键体验（开发版专用）</view>
+    <view wx:if="{{isDemo}}" class="btn ghost mt {{!agreed ? 'disabled' : ''}}" bindtap="onDemo">一键体验（开发版专用）</view>
+
+    <view class="reject" bindtap="onReject">不同意，暂不使用</view>
 
     <view class="hint">
       登录后自动创建你的家庭档案，无需手机号、无需注册。

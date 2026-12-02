@@ -22,7 +22,8 @@
     "pages/player/index",
     "pages/videoadmin/index",
     "pages/videolib/index",
-    "pages/myvideos/index"
+    "pages/myvideos/index",
+    "pages/legal/index"
   ],
   "window": {
     "navigationBarTitleText": "冰箱对对碰",

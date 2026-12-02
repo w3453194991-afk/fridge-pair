@@ -8,7 +8,7 @@ try { CFG = require('../../config.js') || {}; } catch (e) {}
 Page({
   data: {
     loading: false,
-    agreed: true,
+    agreed: false,
     tip: '',
     isDemo: true,
     envVersion: 'develop',
@@ -41,13 +41,35 @@ Page({
   },
 
   onAgree() {
-    this.setData({ agreed: !this.data.agreed });
+    this.setData({ agreed: !this.data.agreed, tip: '' });
+  },
+
+  /* 打开协议全文（用户可自行阅读） */
+  onOpenTerms() {
+    wx.navigateTo({ url: '/pages/legal/index?type=terms' });
+  },
+
+  onOpenPrivacy() {
+    wx.navigateTo({ url: '/pages/legal/index?type=privacy' });
+  },
+
+  /* 不同意：不收集任何信息，直接退出 */
+  onReject() {
+    wx.showModal({
+      title: '未同意协议',
+      content: '不同意《用户协议》和《隐私政策》将无法使用本小程序。你仍可随时关闭，我们不会收集你的任何信息。',
+      confirmText: '知道了',
+      showCancel: false,
+      success: () => {
+        if (wx.exitMiniProgram) wx.exitMiniProgram({});
+      }
+    });
   },
 
   /* 微信一键登录：云函数拿 openid */
   onWechatLogin() {
     if (!this.data.agreed) {
-      this.setData({ tip: '请先勾选同意《用户协议》和《隐私政策》' });
+      this.setData({ tip: '请先阅读并勾选同意《用户协议》和《隐私政策》' });
       return;
     }
     if (!CFG || !CFG.CLOUD_ENV) {
@@ -79,6 +101,12 @@ Page({
 
   finishLogin(openid) {
     try {
+      // 用户已同意协议、登录成功后才拉取云端菜价
+      try {
+        const app = getApp();
+        if (app && typeof app.loadPrices === 'function') app.loadPrices();
+      } catch (e) {}
+
       S.load();
       const fam = S.state.family || (S.state.family = {});
       const isNew = !fam.registered;
@@ -147,6 +175,10 @@ Page({
 
   /* 开发/体验版专用：跳过登录（不建家庭档案，进首页后可手动添加） */
   onDemo() {
+    if (!this.data.agreed) {
+      this.setData({ tip: '请先阅读并勾选同意《用户协议》和《隐私政策》' });
+      return;
+    }
     try {
       S.load();
       S.state.family.loggedIn = true;

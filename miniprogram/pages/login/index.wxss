@@ -39,7 +39,13 @@ page { background: #F4FBF7; }
   font-size: 22rpx; color: #fff; margin-right: 14rpx;
 }
 .box.on { background: #12A576; border-color: #12A576; }
-.atxt { font-size: 21rpx; color: #7C8B87; }
+.atxt { font-size: 21rpx; color: #7C8B87; line-height: 1.6; flex: 1; }
+.link { color: #12A576; font-weight: 700; padding: 0 2rpx; }
+
+.reject {
+  text-align: center; font-size: 22rpx; color: #9AA6A1;
+  margin-top: 28rpx; text-decoration: underline;
+}
 
 .login-btn { height: 100rpx; font-size: 32rpx; letter-spacing: 4rpx; }
 .mt { margin-top: 20rpx; }
@@ -57,4 +63,5 @@ page { background: #F4FBF7; }
   border-radius: 16rpx; padding: 12rpx 18rpx; margin-bottom: 22rpx;
 }
 .login-btn.loading { opacity: .7; }
+.btn.disabled { opacity: .45; }
 .hint { font-size: 21rpx; color: #9AA6A1; line-height: 1.7; margin-top: 22rpx; text-align: center; }
