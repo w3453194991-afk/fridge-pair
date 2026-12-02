@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "一周配餐",
-  "usingComponents": {}
+  "usingComponents": {
+    "ai-fab": "/components/ai-fab/index"
+  }
 }

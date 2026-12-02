@@ -1,4 +1,6 @@
 {
   "navigationBarTitleText": "菜谱",
-  "usingComponents": {}
+  "usingComponents": {
+    "ai-fab": "/components/ai-fab/index"
+  }
 }
